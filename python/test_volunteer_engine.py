@@ -1,11 +1,8 @@
 import unittest
-from python.volunteer_engine import (
-    export_org_attendance_csv,
-    export_reports_csv,
-    match_opportunities,
-    sanitize_csv_cell,
-    staff_analytics,
-)
+from python.analytics import staff_analytics
+from python.csv_export import export_org_attendance_csv, export_reports_csv
+from python.matching import match_opportunities
+from python.utils import sanitize_csv_cell
 
 
 class VolunteerEngineTests(unittest.TestCase):
