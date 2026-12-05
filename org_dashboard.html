@@ -1,221 +1,997 @@
-<!-- org_dashboard.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Volunteer Hub - Organization Dashboard</title>
+  <title>Volunteer Hub - Organization Workspace</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .prototype-banner {
-      background-color: #fff3cd;
-      color: #856404;
-      border-bottom: 1px solid #ffeeba;
-      text-align: center;
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      position: sticky;
-      top: 0;
-      z-index: 9999;
-    }
-    .badge { padding: 0.25rem 0.6rem; border-radius: 12px; font-size: 0.8rem; font-weight: 600; display: inline-block; }
-    .badge-green { background-color: #e8f8ec; color: #27ae60; }
-    .badge-blue { background-color: #e8f4f8; color: #2f9ac4; }
-    .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    .data-table th, .data-table td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--light-gray); font-size: 0.9rem; }
-    .data-table th { background-color: #f8f9fa; color: var(--primary-blue); font-weight: 600; }
-    .action-btn { padding: 0.38rem 0.75rem; font-size: 0.8rem; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; }
-    .action-approve { background: var(--primary-green); color: white; margin-right: 0.25rem; }
-    .action-decline { background: var(--error-red); color: white; }
-    .table-responsive { overflow-x: auto; }
-  </style>
 </head>
 <body>
 
-  <!-- Prototype Warning Banner -->
-  <div class="prototype-banner">
-    ⚠️ <strong>PROTOTYPE MODE:</strong> Front-end demonstration version. System features and data shown are not final.
-  </div>
+  <datalist id="ph-locations-list">
+    <option value="Manila, Metro Manila"></option>
+    <option value="Quezon City, Metro Manila"></option>
+    <option value="Makati, Metro Manila"></option>
+    <option value="Pasig, Metro Manila"></option>
+    <option value="Taguig, Metro Manila"></option>
+    <option value="Mandaluyong, Metro Manila"></option>
+    <option value="Pasay, Metro Manila"></option>
+    <option value="Parañaque, Metro Manila"></option>
+    <option value="Caloocan, Metro Manila"></option>
+    <option value="Imus, Cavite"></option>
+    <option value="Bacoor, Cavite"></option>
+    <option value="Dasmariñas, Cavite"></option>
+    <option value="Kawit, Cavite"></option>
+    <option value="Santa Rosa, Laguna"></option>
+    <option value="Calamba, Laguna"></option>
+    <option value="Antipolo, Rizal"></option>
+    <option value="Cebu City, Cebu"></option>
+    <option value="Davao City, Davao del Sur"></option>
+    <option value="Iloilo City, Iloilo"></option>
+    <option value="Baguio City, Benguet"></option>
+    <option value="Barangay Poblacion, Makati"></option>
+    <option value="Barangay Bel-Air, Makati"></option>
+    <option value="Barangay Kapitolyo, Pasig"></option>
+    <option value="Barangay Commonwealth, Quezon City"></option>
+    <option value="Barangay Bayan Luma, Imus, Cavite"></option>
+  </datalist>
 
-  <!-- Organization Navbar -->
-  <nav class="navbar dashboard-nav">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <button class="hamburger" id="hamburger-menu" style="color: white;" aria-label="Toggle Navigation">☰</button>
-      <a href="index.html" class="logo">Volunteer Hub <small style="font-size: 0.75rem; opacity: 0.85;">(Org Admin)</small></a>
-    </div>
-    
-    <div class="nav-links" id="nav-links" style="flex: 1; justify-content: center;">
-      <input type="text" placeholder="Search volunteer records or event logs..." class="search-bar">
+  <header class="vh-topbar">
+    <div class="vh-topbar-left">
+      <a href="#panel-overview" class="vh-brand" id="org-brand-link">Volunteer Hub</a>
+      <nav class="vh-nav-links" aria-label="Organization workspace navigation">
+        <button type="button" class="vh-nav-btn active" data-tab="panel-overview" id="nav-tab-overview">Overview</button>
+        <button type="button" class="vh-nav-btn" data-tab="panel-attendance" id="nav-tab-attendance">Attendance</button>
+        <button type="button" class="vh-nav-btn" data-tab="panel-events" id="nav-tab-events">Events</button>
+        <button type="button" class="vh-nav-btn" data-tab="panel-org-profile" id="nav-tab-profile">Profile &amp; Permit</button>
+        <button type="button" class="vh-nav-btn" data-tab="panel-team" id="nav-tab-team">Team &amp; Privacy</button>
+      </nav>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 1.5rem;">
-      <span style="font-size: 1.25rem; cursor: pointer;" title="Notifications">🔔</span>
-      
+    <div class="vh-topbar-right">
+      <div class="notif-wrapper">
+        <button class="notif-btn vh-notif-dark" id="notif-btn" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-count" id="notif-count" style="display: none;">0</span>
+        </button>
+        <div class="notif-dropdown" id="notif-dropdown">
+          <div style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--light-gray); display: flex; justify-content: space-between; align-items: center;">
+            <strong>Notifications</strong>
+            <button type="button" id="mark-notifs-read" class="btn btn-outline-muted btn-sm">Mark read</button>
+          </div>
+          <div id="notif-list" style="padding: 0.5rem 1rem;"></div>
+        </div>
+      </div>
+
       <div class="profile-wrapper">
-        <button class="profile-circle" id="profile-circle" style="background-color: var(--primary-blue); border: 2px solid white;">
-          O
+        <button type="button" class="vh-avatar-trigger" id="profile-circle" aria-label="Organization Account Menu">
+          <span class="vh-avatar-circle" id="top-org-avatar">O</span>
+          <span id="top-org-name" style="max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Organization</span>
         </button>
         <div class="profile-dropdown" id="profile-dropdown">
-          <a href="#">Org Profile</a>
-          <a href="#">Export Reports</a>
-          <a href="#">Settings</a>
-          <hr style="border: 0; border-top: 1px solid var(--light-gray); margin: 0.5rem 0;">
-          <a href="index.html" style="color: var(--error-red);">Log Out</a>
+          <button type="button" id="dropdown-org-profile">Profile &amp; Logo</button>
+          <button type="button" id="dropdown-qr-scanner">Scan / Poster</button>
+          <button type="button" id="dropdown-team-privacy">Team &amp; Privacy</button>
+          <button type="button" id="open-permit-btn">Accreditation Permit</button>
+          <a href="/api/org/attendance/export.csv">Export Attendance (.csv)</a>
+          <button type="button" id="print-btn">Print Sheet / PDF</button>
+          <hr style="border: 0; border-top: 1px solid var(--light-gray); margin: 0.25rem 0;">
+          <button type="button" id="logout-btn" style="color: var(--error-red);">Log Out</button>
         </div>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container">
-    <!-- Header Controls -->
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
-      <div>
-        <h1>Green Pilipinas Workspace</h1>
-        <p style="color: var(--text-muted);">Manage events, verify volunteer requests, and generate activity reports[cite: 8].</p>
-      </div>
-      <div style="display: flex; gap: 0.5rem;">
-        <button class="btn btn-green" id="create-event-btn">+ Create Event</button>
-        <button class="btn btn-outline" onclick="window.print()"> Print Report</button>
-      </div>
+  <main class="container" style="padding-top: 1.75rem;">
+    <div id="suspended-banner" class="banner-warn" style="display: none;">
+      <strong>Organization Suspended:</strong> <span id="suspended-reason"></span>
+      <div style="margin-top: 0.6rem;" id="suspended-appeal-area"></div>
     </div>
 
-    <!-- Summary Stats -->
-    <div class="grid-3" style="margin-bottom: 2.5rem;">
-      <div class="card stat-card">
-        <h3>Active Posted Events</h3>
-        <h2>3</h2>
-      </div>
-      <div class="card stat-card" style="border-bottom-color: var(--primary-green);">
-        <h3>Pending Applicants</h3>
-        <h2>3</h2>
-      </div>
-      <div class="card stat-card" style="border-bottom-color: #f39c12;">
-        <h3>Total Hours Verified</h3>
-        <h2>128 hrs</h2>
-      </div>
+    <div id="scanner-role-banner" class="banner-info" style="display: none;">
+      <strong>Scanner Desk Mode:</strong> You are signed in with attendance check-in permissions. Event creation, profile settings, and ID verification reviews require an Organization Admin.
     </div>
 
-    <!-- Section 1: Volunteer Applications & Verification -->
-    <section class="card" style="margin-bottom: 2rem;">
-      <h2 style="font-size: 1.25rem;">Pending Volunteer Verification</h2>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">Review volunteers interested in joining your events[cite: 8].</p>
-      
-      <div class="table-responsive">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Volunteer Name</th>
-              <th>Applied Event</th>
-              <th>Interest Category</th>
-              <th>Phone</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Seth Lawrence Tomas</strong></td>
-              <td>Community Clean-Up Drive</td>
-              <td>Event Setup</td>
-              <td>0917-123-4567</td>
-              <td>
-                <button class="action-btn action-approve" onclick="alert('Applicant confirmed!')">Confirm</button>
-                <button class="action-btn action-decline" onclick="alert('Applicant declined.')">Decline</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Tristan Cidro</strong></td>
-              <td>Community Clean-Up Drive</td>
-              <td>Hospitality</td>
-              <td>0918-987-6543</td>
-              <td>
-                <button class="action-btn action-approve" onclick="alert('Applicant confirmed!')">Confirm</button>
-                <button class="action-btn action-decline" onclick="alert('Applicant declined.')">Decline</button>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Fearcis Colata</strong></td>
-              <td>Tree Planting Initiative</td>
-              <td>Workshop Facilitation</td>
-              <td>0920-555-0192</td>
-              <td>
-                <button class="action-btn action-approve" onclick="alert('Applicant confirmed!')">Confirm</button>
-                <button class="action-btn action-decline" onclick="alert('Applicant declined.')">Decline</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- TAB 1: Overview & Volunteer Applications (Org header, verification banner, onboarding checklist, KPIs live here only) -->
+    <div id="panel-overview" class="tab-panel active">
+      <div id="org-verify-banner" class="vh-verify-alert" style="display: none;">
+        <div>
+          <strong id="org-verify-title">Organization Accreditation Required</strong>
+          <div id="org-verify-desc" style="font-size: 0.88rem; margin-top: 0.15rem;">
+            Your organization isn't verified yet. Submit your accreditation permit to publish events immediately.
+          </div>
+        </div>
+        <button type="button" class="btn btn-blue btn-sm" id="banner-submit-permit-btn">Submit Permit</button>
       </div>
-    </section>
 
-    <!-- Section 2: Manage Events -->
-    <section class="card">
-      <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Managed Events</h2>
-      <div class="grid-2">
-        <div style="border: 1px solid var(--light-gray); padding: 1rem; border-radius: 6px;">
-          <span class="badge badge-green" style="margin-bottom: 0.5rem;">Active</span>
-          <h3>Community Clean-Up Drive</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Trece Martires, Cavite • Oct 28, 2026</p>
-          <p style="font-size: 0.85rem; margin-top: 0.5rem;"><strong>12/15 Volunteers Registered</strong></p>
-          <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="alert('Opening QR Camera Scanner...')">Attendance QR Scanner</button>
-            <button class="btn btn-blue" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="alert('Hours logged!')">Log Hours</button>
+      <div class="vh-org-header">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+            <h1 id="org-workspace-title" style="margin-bottom: 0; font-size: 1.55rem;">Organization Workspace</h1>
+            <span id="org-permit-badge"></span>
+          </div>
+          <p id="org-workspace-subtitle" style="color: var(--text-muted); margin-top: 0.25rem; font-size: 0.92rem;">Review verified volunteers, publish opportunities, and record QR attendance.</p>
+        </div>
+        <div class="vh-org-actions">
+          <button type="button" class="btn btn-blue" id="create-event-btn">+ Create Event</button>
+          <button type="button" class="btn btn-outline" id="open-qr-attendance-btn">Scan / Poster</button>
+        </div>
+      </div>
+
+      <section id="org-onboarding-checklist" class="vh-checklist-card" style="display: none;">
+        <div class="vh-checklist-head">
+          <div>
+            <strong style="font-size: 0.96rem; color: var(--text-dark);">Getting Started Checklist</strong>
+            <span id="checklist-progress-label" class="tabular-nums" style="font-size: 0.84rem; color: var(--text-muted); margin-left: 0.5rem;">0 of 4 completed</span>
+          </div>
+          <button type="button" class="btn btn-outline-muted btn-sm" id="dismiss-checklist-btn" style="display: none;">Hide Checklist</button>
+        </div>
+        <div class="vh-checklist-bar"><div class="vh-checklist-bar-fill" id="checklist-bar-fill" style="width: 0%;"></div></div>
+        <div class="vh-checklist-steps" id="checklist-steps"></div>
+      </section>
+
+      <!-- Clickable Single-Surface 3-Column KPI Strip with Weekly Trends -->
+      <div class="vh-kpi-strip">
+        <button type="button" class="vh-kpi-cell-btn" id="kpi-btn-events">
+          <div class="vh-kpi-label">Active Events</div>
+          <div class="vh-kpi-value" id="stat-active-events">0</div>
+          <div class="vh-kpi-trend" id="trend-active-events">+0 this week</div>
+        </button>
+        <button type="button" class="vh-kpi-cell-btn" id="kpi-btn-pending">
+          <div class="vh-kpi-label">Pending Applicants</div>
+          <div class="vh-kpi-value" id="stat-pending-applicants">0</div>
+          <div class="vh-kpi-trend" id="trend-pending-applicants">+0 this week</div>
+        </button>
+        <button type="button" class="vh-kpi-cell-btn" id="kpi-btn-hours">
+          <div class="vh-kpi-label">Total Hours Verified</div>
+          <div class="vh-kpi-value" id="stat-hours-verified">0 hrs</div>
+          <div class="vh-kpi-trend" id="trend-hours-verified">+0 hrs this week</div>
+        </button>
+      </div>
+
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem;">
+          <div>
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.15rem;">Volunteer Verification &amp; Applications</h2>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0;">Click any volunteer name to view profile, skills, ID status, and past hours.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <select id="overview-event-filter" class="vh-att-select vh-styled-select" aria-label="Filter applications by event">
+              <option value="all">All events</option>
+            </select>
+            <label class="vh-toolbar-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted); flex-shrink: 0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="org-search-input" placeholder="Search volunteer, role, or event..." aria-label="Search applicants or events">
+            </label>
+            <a href="/api/org/attendance/export.csv" class="btn btn-outline btn-sm">Export Attendance (.csv)</a>
           </div>
         </div>
 
-        <div style="border: 1px solid var(--light-gray); padding: 1rem; border-radius: 6px;">
-          <span class="badge badge-blue" style="margin-bottom: 0.5rem;">Upcoming</span>
-          <h3>Tree Planting Initiative</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Dasmariñas, Cavite • Nov 12, 2026</p>
-          <p style="font-size: 0.85rem; margin-top: 0.5rem;"><strong>5/20 Volunteers Registered</strong></p>
-          <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="alert('Opening QR Camera Scanner...')">Attendance QR Scanner</button>
-            <button class="btn btn-blue" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="alert('Hours logged!')">Log Hours</button>
+        <div class="vh-chip-bar" id="overview-filter-chips" role="group" aria-label="Applicant quick filters">
+          <button type="button" class="vh-filter-chip active" data-app-filter="all">All</button>
+          <button type="button" class="vh-filter-chip" data-app-filter="pending">Pending</button>
+          <button type="button" class="vh-filter-chip" data-app-filter="confirmed">Confirmed</button>
+          <button type="button" class="vh-filter-chip" data-app-filter="completed">Completed</button>
+          <button type="button" class="vh-filter-chip" data-app-filter="declined">Rejected</button>
+          <button type="button" class="vh-filter-chip" data-id-filter="verified">ID Verified</button>
+          <button type="button" class="vh-filter-chip" data-id-filter="unverified">ID Unverified</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Volunteer</th>
+                <th>Event</th>
+                <th>Role</th>
+                <th>Phone</th>
+                <th>ID Status</th>
+                <th>Status &amp; Hours</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="applicants-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: Volunteer Schedule & Attendance System (Focused, no duplicate header, no breadcrumb) -->
+    <div id="panel-attendance" class="tab-panel">
+      <section class="vh-att-shell">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          <div>
+            <h2 class="vh-att-title">Volunteer Schedule &amp; Attendance</h2>
+            <p class="vh-att-subtitle" style="margin-bottom: 0;">Track check-ins, mark absences or notes, bulk-update shifts, and issue volunteer certificates.</p>
+          </div>
+          <div class="vh-att-actions">
+            <button type="button" class="btn btn-blue btn-sm" id="att-open-qr-btn">Scan / Poster</button>
+            <button type="button" class="btn btn-outline btn-sm" id="att-print-btn">Print Sheet / PDF</button>
+            <a href="/api/org/attendance/export.csv" class="btn btn-outline-muted btn-sm">Export (.csv)</a>
           </div>
         </div>
+
+        <div class="vh-att-tabs" role="tablist" aria-label="Attendance views">
+          <button type="button" class="vh-att-tab active" data-att-tab="roster" role="tab" aria-selected="true">
+            <span>Attendance Roster</span>
+            <span class="vh-att-count" id="att-count-roster">0</span>
+          </button>
+          <button type="button" class="vh-att-tab" data-att-tab="schedule" role="tab" aria-selected="false">
+            <span>Event Schedule</span>
+            <span class="vh-att-count" id="att-count-schedule">0</span>
+          </button>
+          <button type="button" class="vh-att-tab" data-att-tab="log" role="tab" aria-selected="false">
+            <span>Activity Log</span>
+            <span class="vh-att-count" id="att-count-log">0</span>
+          </button>
+        </div>
+
+        <div class="vh-att-toolbar">
+          <div class="vh-att-filters">
+            <label class="vh-att-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted); flex-shrink: 0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="att-search-input" placeholder="Search volunteer or event..." aria-label="Search attendance records">
+            </label>
+            <select id="att-event-filter" class="vh-att-select vh-styled-select" aria-label="Filter attendance by event">
+              <option value="all">All events</option>
+            </select>
+            <select id="att-status-filter" class="vh-att-select vh-styled-select" aria-label="Filter by attendance status">
+              <option value="all">All statuses</option>
+              <option value="not_checked_in">Not checked in</option>
+              <option value="checked_in">Checked in</option>
+              <option value="checked_out">Checked out</option>
+              <option value="absent">Absent</option>
+            </select>
+            <div class="vh-date-range" role="group" aria-label="Filter by event date range">
+              <label for="att-date-from">From</label>
+              <input type="date" id="att-date-from" aria-label="From date">
+              <span class="vh-date-sep" aria-hidden="true">|</span>
+              <label for="att-date-to">To</label>
+              <input type="date" id="att-date-to" aria-label="To date">
+            </div>
+            <button type="button" class="btn btn-outline-muted btn-sm" id="att-clear-filters-btn" style="display: none; height: 38px; flex-shrink: 0;">Clear</button>
+          </div>
+        </div>
+
+        <div class="vh-bulk-bar" id="att-bulk-bar">
+          <strong id="att-bulk-count" style="font-size: 0.88rem; color: var(--primary-blue-dark);">0 selected</strong>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-blue btn-sm" id="att-bulk-checkin-btn">Bulk Check In</button>
+            <button type="button" class="btn btn-outline btn-sm" id="att-bulk-checkout-btn">Bulk Check Out &amp; Credit</button>
+            <button type="button" class="btn btn-outline-muted btn-sm" id="att-bulk-clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <!-- Sub-panel 1: Attendance Roster -->
+        <div id="att-panel-roster" class="vh-att-panel active">
+          <div class="vh-att-table-wrap">
+            <table class="vh-att-table">
+              <thead>
+                <tr>
+                  <th style="width: 36px;"><input type="checkbox" id="att-select-all" aria-label="Select all volunteers in roster"></th>
+                  <th>Volunteer</th>
+                  <th>
+                    <button type="button" class="vh-sort-btn" id="att-sort-date-btn">
+                      <span>Schedule Date</span>
+                      <span aria-hidden="true">⇅</span>
+                    </button>
+                  </th>
+                  <th>
+                    <button type="button" class="vh-sort-btn" id="att-sort-hours-btn">
+                      <span>Duration</span>
+                      <span aria-hidden="true">⇅</span>
+                    </button>
+                  </th>
+                  <th>Attendance Details &amp; Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="att-roster-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-panel 2: Event Schedule -->
+        <div id="att-panel-schedule" class="vh-att-panel">
+          <div class="vh-att-table-wrap">
+            <table class="vh-att-table">
+              <thead>
+                <tr>
+                  <th>Event &amp; Category</th>
+                  <th>Schedule Date &amp; Time</th>
+                  <th>Credit Duration</th>
+                  <th>Attendance Coverage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="att-schedule-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-panel 3: Activity Log -->
+        <div id="att-panel-log" class="vh-att-panel">
+          <div class="vh-att-table-wrap">
+            <table class="vh-att-table">
+              <thead>
+                <tr>
+                  <th>Volunteer</th>
+                  <th>Event</th>
+                  <th>Method</th>
+                  <th>Timestamp</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="att-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: Managed Events -->
+    <div id="panel-events" class="tab-panel">
+      <section class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          <div>
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.15rem;">Managed Events</h2>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0;">Draft events stay private until published. Active events appear on the Volunteer feed.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-blue btn-sm" id="events-tab-create-btn">+ Create Event</button>
+            <button type="button" class="btn btn-outline btn-sm" id="permit-header-btn">Accreditation Permit</button>
+          </div>
+        </div>
+        <div class="vh-chip-bar" id="events-status-chips">
+          <button type="button" class="vh-filter-chip active" data-ev-filter="all">All</button>
+          <button type="button" class="vh-filter-chip" data-ev-filter="active">Active</button>
+          <button type="button" class="vh-filter-chip" data-ev-filter="draft">Drafts</button>
+          <button type="button" class="vh-filter-chip" data-ev-filter="pending_approval">Pending Approval</button>
+        </div>
+        <div id="org-events-grid" class="grid-2"></div>
+      </section>
+    </div>
+
+    <!-- TAB 4: Organization Profile & Permit (Sectioned, One-Click Logo, 3-Step Permit Tracker, Sticky Save) -->
+    <div id="panel-org-profile" class="tab-panel">
+      <div class="vh-profile-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+          <div>
+            <h2 style="font-size: 1.15rem; margin-bottom: 0.15rem;">Accreditation Permit Tracker</h2>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0;">Verified permits allow instant publishing without first-event moderator hold.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="preview-public-profile-btn">Preview Public Profile</button>
+            <button type="button" class="btn btn-blue btn-sm" id="profile-permit-btn">Upload / Update Permit</button>
+          </div>
+        </div>
+        <div class="vh-permit-stepper" id="permit-stepper"></div>
+        <div id="permit-tracker-note" style="font-size: 0.88rem; color: var(--text-dark);"></div>
       </div>
-    </section>
+
+      <form id="org-profile-form" novalidate>
+        <!-- Section 1: Basics & One-Click Logo -->
+        <div class="vh-profile-section">
+          <h3>Basics &amp; Organization Logo</h3>
+          <div class="vh-avatar-editor" style="border-bottom: none; margin-bottom: 0.5rem; padding-bottom: 0.5rem;">
+            <button type="button" class="vh-avatar-click" id="org-avatar-click-btn" title="Click to choose organization logo">
+              <div class="vh-avatar-lg" id="org-avatar-preview">O</div>
+              <span class="vh-avatar-click-badge">Edit</span>
+            </button>
+            <input type="file" id="org-avatar-file" accept="image/jpeg,image/png,image/webp" style="display: none;">
+            <div style="flex: 1; min-width: 240px;">
+              <strong style="display: block; margin-bottom: 0.2rem;">One-Click Organization Logo</strong>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 0.65rem;">Click your logo avatar to preview a new image before saving (JPG, PNG, WEBP; EXIF stripped).</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+                <button type="button" class="btn btn-blue btn-sm" id="org-upload-avatar-btn" style="display: none;">Save Selected Logo</button>
+                <button type="button" class="btn btn-outline-muted btn-sm" id="org-cancel-avatar-btn" style="display: none;">Cancel</button>
+                <button type="button" class="btn btn-outline-muted btn-sm" id="org-remove-avatar-btn" style="display: none;">Remove Logo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="org-prof-name">Organization Name *</label>
+              <input type="text" id="org-prof-name" required maxlength="191">
+              <div class="error-msg" id="prof-err-name"></div>
+            </div>
+            <div class="form-group">
+              <label for="org-prof-headline">Tagline / Headline</label>
+              <input type="text" id="org-prof-headline" maxlength="160" placeholder="e.g., Youth-led coastal & environmental action">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <label for="org-prof-bio">About &amp; Mission</label>
+              <span id="org-bio-counter" class="tabular-nums" style="font-size: 0.8rem; color: var(--text-muted);">0 / 1200</span>
+            </div>
+            <textarea id="org-prof-bio" maxlength="1200" rows="4" placeholder="Tell volunteers about your mission, typical activities, and community impact..."></textarea>
+          </div>
+        </div>
+
+        <!-- Section 2: Contact & Operating Areas -->
+        <div class="vh-profile-section">
+          <h3>Contact &amp; Operating Areas</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="org-prof-contact">Contact Person *</label>
+              <input type="text" id="org-prof-contact" required maxlength="191">
+              <div class="error-msg" id="prof-err-contact"></div>
+            </div>
+            <div class="form-group">
+              <label for="org-prof-phone">Philippine Mobile Phone *</label>
+              <input type="tel" id="org-prof-phone" required maxlength="40" placeholder="0917 123 4567 or +639171234567">
+              <div class="error-msg" id="prof-err-phone"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="org-prof-contact-email">Public Contact Email</label>
+              <input type="email" id="org-prof-contact-email" maxlength="191" placeholder="hello@your-org.org">
+              <div class="error-msg" id="prof-err-email"></div>
+            </div>
+            <div class="form-group">
+              <label for="org-prof-website">Website URL</label>
+              <input type="url" id="org-prof-website" maxlength="255" placeholder="https://your-organization.org">
+              <div class="error-msg" id="prof-err-website"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="org-prof-address">Office / HQ Address *</label>
+            <input type="text" id="org-prof-address" required maxlength="255">
+            <div class="error-msg" id="prof-err-address"></div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="org-areas-input">Cities / Operating Areas (press Enter to add)</label>
+            <div class="vh-tag-box" id="org-areas-box">
+              <div id="org-areas-chips" style="display: contents;"></div>
+              <input type="text" id="org-areas-input" list="ph-locations-list" placeholder="Type city (e.g., Imus, Cavite) and press Enter">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Volunteer Schedule & Social Links -->
+        <div class="vh-profile-section">
+          <h3>Typical Volunteer Schedule &amp; Social Links</h3>
+          <div class="form-group">
+            <label>Typical Active Days &amp; Shift Window</label>
+            <div class="vh-day-grid" id="org-sched-days">
+              <label class="vh-day-chip"><input type="checkbox" value="Mon"> Mon</label>
+              <label class="vh-day-chip"><input type="checkbox" value="Tue"> Tue</label>
+              <label class="vh-day-chip"><input type="checkbox" value="Wed"> Wed</label>
+              <label class="vh-day-chip"><input type="checkbox" value="Thu"> Thu</label>
+              <label class="vh-day-chip"><input type="checkbox" value="Fri"> Fri</label>
+              <label class="vh-day-chip"><input type="checkbox" value="Sat"> Sat</label>
+              <label class="vh-day-chip"><input type="checkbox" value="Sun"> Sun</label>
+            </div>
+            <div class="grid-2" style="margin-top: 0.75rem;">
+              <div>
+                <label for="org-sched-start" style="font-size: 0.82rem; color: var(--text-muted);">Usual Start Time</label>
+                <input type="time" id="org-sched-start" value="07:00">
+              </div>
+              <div>
+                <label for="org-sched-end" style="font-size: 0.82rem; color: var(--text-muted);">Usual End Time</label>
+                <input type="time" id="org-sched-end" value="12:00">
+              </div>
+            </div>
+            <input type="text" id="org-prof-availability" maxlength="120" style="margin-top: 0.6rem;" placeholder="Auto-filled schedule summary or custom note">
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 0;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="org-prof-facebook">Facebook Page URL</label>
+              <input type="url" id="org-prof-facebook" maxlength="255" placeholder="https://facebook.com/yourorganization">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="org-prof-instagram">Instagram Handle or URL</label>
+              <input type="text" id="org-prof-instagram" maxlength="120" placeholder="@yourorganization">
+            </div>
+          </div>
+        </div>
+
+        <div class="vh-sticky-save">
+          <div id="profile-save-status" style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">All changes saved</div>
+          <button type="submit" class="btn btn-blue" id="save-org-profile-btn">Save Organization Profile</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAB 5: Team Access & Evidence Audit Log -->
+    <div id="panel-team" class="tab-panel">
+      <div class="grid-2" style="align-items: start;">
+        <section class="card">
+          <h2 style="font-size: 1.15rem; margin-bottom: 0.25rem;">Team Access &amp; Roles</h2>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Add teammates with either full Admin control or Scanner-only access for on-site QR attendance desks.
+          </p>
+          <form id="org-team-add-form" style="margin-bottom: 1.25rem;">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="team-name">Teammate Name *</label>
+                <input type="text" id="team-name" required maxlength="120" placeholder="e.g., Maria Santos">
+              </div>
+              <div class="form-group">
+                <label for="team-role">Access Role</label>
+                <select id="team-role" class="vh-styled-select">
+                  <option value="scanner">Scanner-Only (QR &amp; Roster Desk)</option>
+                  <option value="admin">Admin (Events, ID Review &amp; Attendance)</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="team-email">Login Email *</label>
+                <input type="email" id="team-email" required maxlength="191" placeholder="desk@organization.org">
+              </div>
+              <div class="form-group">
+                <label for="team-password">Temporary Password *</label>
+                <input type="password" id="team-password" required placeholder="8+ chars &amp; 1 number">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-blue btn-sm">Add Team Member</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teammate</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="org-team-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="font-size: 1.15rem; margin-bottom: 0.25rem;">Privacy &amp; ID Access Audit Log</h2>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Tracks every ID evidence view, volunteer approval, QR rotation, and certificate issuance for Data Privacy Act accountability.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Reviewer</th>
+                  <th>Action &amp; Target</th>
+                </tr>
+              </thead>
+              <tbody id="org-audit-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <!-- Create Event Modal -->
-  <div class="modal-overlay" id="event-modal">
-    <div class="modal" style="max-width: 500px; text-align: left;">
-      <h3>Post New Volunteer Activity</h3>
-      <form style="margin-top: 1rem;">
+  <div class="modal-overlay" id="event-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div class="modal modal-wide">
+      <h3 id="event-modal-title">Create Volunteer Opportunity</h3>
+      <form id="create-event-form" style="margin-top: 1rem;" novalidate>
         <div class="form-group">
-          <label>Event Title</label>
-          <input type="text" placeholder="e.g., Coastal Cleanup" required>
+          <label for="ev-title">Event Title *</label>
+          <input type="text" id="ev-title" required placeholder="e.g., Coastal Clean-Up Drive">
+          <div class="error-msg" id="ev-err-title"></div>
         </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="ev-category">Category *</label>
+            <select id="ev-category" class="vh-styled-select" required>
+              <option value="" disabled selected>Select a category...</option>
+              <option value="Environment">Environment</option>
+              <option value="Community Support">Community Support</option>
+              <option value="Education">Education</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Disaster Relief">Disaster Relief</option>
+              <option value="Other">Other (Specify)</option>
+            </select>
+            <div class="error-msg" id="ev-err-category"></div>
+          </div>
+          <div class="form-group">
+            <label for="ev-schedule">Schedule Type</label>
+            <select id="ev-schedule" class="vh-styled-select">
+              <option value="On-site Shift">On-site Shift</option>
+              <option value="Weekend Shift">Weekend Shift</option>
+              <option value="Flexible Hours">Flexible Hours</option>
+              <option value="Full Day">Full Day</option>
+              <option value="Remote">Remote</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="ev-category-custom-group" style="display: none;">
+          <label for="ev-category-custom">Custom Category *</label>
+          <input type="text" id="ev-category-custom" maxlength="80" placeholder="Enter custom category name">
+          <div class="error-msg" id="ev-err-category-custom"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="ev-date">Event Date *</label>
+            <input type="date" id="ev-date" required>
+            <div class="error-msg" id="ev-err-date"></div>
+          </div>
+          <div class="form-group">
+            <label for="ev-time">Start Time *</label>
+            <input type="time" id="ev-time" value="08:00" required>
+          </div>
+          <div class="form-group">
+            <label for="ev-end-time">End Time *</label>
+            <input type="time" id="ev-end-time" value="12:00" required>
+            <div class="error-msg" id="ev-err-end-time"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="ev-capacity">Volunteer Capacity</label>
+            <input type="number" id="ev-capacity" value="20" min="1" max="5000">
+            <label class="consent-check" style="margin-top: 0.45rem; font-size: 0.85rem;">
+              <input type="checkbox" id="ev-waitlist">
+              <span>Enable waitlist automatically when capacity is full</span>
+            </label>
+          </div>
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <label for="ev-hours">Service Hours Credit</label>
+              <label style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.78rem; color: var(--text-muted); margin: 0; cursor: pointer;">
+                <input type="checkbox" id="ev-hours-override"> Manual override
+              </label>
+            </div>
+            <input type="number" id="ev-hours" value="4" min="1" max="24" readonly style="background: var(--surface-subtle);">
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;" id="ev-hours-hint">Auto-calculated from Start and End Time</div>
+          </div>
+        </div>
+
         <div class="form-group">
-          <label>Category</label>
-          <input type="text" placeholder="e.g., Environment, Education" required>
+          <label for="ev-location">Location (City / Barangay) *</label>
+          <input type="text" id="ev-location" list="ph-locations-list" required placeholder="Start typing Philippine city or barangay (e.g., Imus, Cavite)">
+          <div class="error-msg" id="ev-err-location"></div>
         </div>
+
         <div class="form-group">
-          <label>Location (Cavite)</label>
-          <input type="text" placeholder="e.g., Imus, Cavite" required>
+          <label for="ev-skills-input">Skills Needed (press Enter to add tags)</label>
+          <div class="vh-tag-box" id="ev-skills-box">
+            <div id="ev-skills-chips" style="display: contents;"></div>
+            <input type="text" id="ev-skills-input" placeholder="e.g., First Aid, Logistics, Teaching">
+          </div>
         </div>
+
         <div class="form-group">
-          <label>Date & Time</label>
-          <input type="text" placeholder="YYYY-MM-DD HH:MM" required>
+          <label>Activity Picture (JPG, PNG, WEBP)</label>
+          <div class="vh-dropzone" id="ev-image-dropzone" tabindex="0" role="button" aria-label="Upload event cover photo">
+            <input type="file" id="ev-image" class="vh-dropzone-input" accept="image/jpeg,image/png,image/webp">
+            <div class="vh-dropzone-prompt">
+              <div class="vh-dropzone-title">Drag &amp; drop cover photo here, or click to browse</div>
+              <div class="vh-dropzone-sub">Accepted formats: JPG, PNG, WEBP (Max 5 MB)</div>
+            </div>
+            <div class="vh-dropzone-file">
+              <span id="ev-image-filename" style="font-size: 0.88rem; font-weight: 600;"></span>
+              <button type="button" class="btn btn-outline-muted btn-sm" id="ev-image-clear-btn">Remove</button>
+            </div>
+          </div>
+          <img id="ev-image-preview" class="vh-upload-preview" style="display: none;" alt="Event picture preview">
         </div>
-        <div style="display: flex; gap: 0.5rem; margin-top: 1.5rem;">
-          <button type="button" class="btn btn-outline" id="close-event-modal" style="flex: 1;">Cancel</button>
-          <button type="button" class="btn btn-blue" style="flex: 1;" onclick="alert('Event published!'); document.getElementById('event-modal').style.display='none';">Publish Event</button>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="ev-meeting-point">Meeting Point</label>
+            <input type="text" id="ev-meeting-point" maxlength="255" placeholder="e.g., Barangay Hall Main Gate">
+          </div>
+          <div class="form-group">
+            <label for="ev-what-to-bring">What to Bring</label>
+            <input type="text" id="ev-what-to-bring" maxlength="400" placeholder="e.g., Reusable water bottle, sun cap">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <label for="ev-desc">Description</label>
+            <span id="ev-desc-counter" class="tabular-nums" style="font-size: 0.8rem; color: var(--text-muted);">0 / 2000</span>
+          </div>
+          <textarea id="ev-desc" maxlength="2000" placeholder="Describe volunteer roles, impact goals, and shift instructions..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-muted" id="close-event-modal">Cancel</button>
+          <button type="button" class="btn btn-outline" id="ev-preview-btn">Preview Card</button>
+          <button type="button" class="btn btn-outline-muted" id="save-draft-event-btn">Save as Draft</button>
+          <button type="submit" class="btn btn-blue" id="publish-event-submit-btn">Publish Event</button>
         </div>
       </form>
     </div>
   </div>
 
-  <script src="script.js"></script>
-  <script>
-    const createEventBtn = document.getElementById('create-event-btn');
-    const eventModal = document.getElementById('event-modal');
-    const closeEventModal = document.getElementById('close-event-modal');
+  <!-- Event Volunteer Card Preview Modal -->
+  <div class="modal-overlay" id="event-preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ev-prev-heading">
+    <div class="modal">
+      <h3 id="ev-prev-heading">Volunteer Feed Card Preview</h3>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1rem;">This is how volunteers see your opportunity in Find Opportunities.</p>
+      <div id="ev-preview-card-mount"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-blue" id="close-ev-preview-btn">Back to Editor</button>
+      </div>
+    </div>
+  </div>
 
-    if (createEventBtn && eventModal && closeEventModal) {
-      createEventBtn.addEventListener('click', () => eventModal.style.display = 'flex');
-      closeEventModal.addEventListener('click', () => eventModal.style.display = 'none');
-    }
-  </script>
+  <!-- Public Organization Profile Preview Modal -->
+  <div class="modal-overlay" id="org-preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="org-prev-heading">
+    <div class="modal">
+      <h3 id="org-prev-heading">Public Organization Profile Preview</h3>
+      <div id="org-preview-mount" style="margin-top: 0.85rem;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-blue" id="close-org-preview-btn">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Attendance Scanner & Event QR Poster Modal -->
+  <div class="modal-overlay" id="qr-attendance-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qr-att-title">
+    <div class="modal modal-wide">
+      <h3 id="qr-att-title">QR Attendance Check-In &amp; Event Poster</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.35rem 0 1rem;">
+        Camera starts automatically so you can scan volunteer QR passes right away, or volunteers can scan your printed event poster.
+      </p>
+
+      <div class="form-group">
+        <div style="display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 0.3rem;">
+          <label for="qr-event-select" style="margin-bottom: 0;">Select Event *</label>
+          <span id="qr-window-status-badge" class="vh-window-pill is-closed" style="display: none;"></span>
+        </div>
+        <select id="qr-event-select" class="vh-styled-select"></select>
+        <div id="qr-window-note" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.3rem;">
+          Check-in opens 2 hours before the event and closes 2 hours after it ends.
+        </div>
+      </div>
+
+      <div id="qr-offline-bar" class="vh-offline-bar" role="status">
+        <span id="qr-offline-msg">Offline mode — scans will be queued and synced automatically.</span>
+        <button type="button" class="btn btn-blue btn-sm" id="qr-sync-offline-btn" style="display: none;">Sync Now</button>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <div id="qr-scanner-column">
+          <strong style="font-size: 0.92rem;">1. Scan Volunteer QR Pass</strong>
+          <div class="vh-scanner-stage" id="org-scanner-stage">
+            <video id="org-scanner-video" autoplay playsinline muted style="display: none;"></video>
+            <div class="vh-scanner-flash" id="qr-flash-overlay"></div>
+            <span id="org-scanner-placeholder" style="padding: 1rem; text-align: center; font-size: 0.86rem;">
+              Starting camera scanner...
+            </span>
+          </div>
+          <div id="qr-camera-help" class="banner-warn" style="display: none; font-size: 0.84rem; margin-bottom: 0.75rem;">
+            <strong>Camera unavailable:</strong> Allow camera access in your browser address bar, or search a volunteer's name / enter their pass code below.
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
+            <button type="button" class="btn btn-blue btn-sm vh-scanner-mobile-full" id="org-start-camera-btn" style="display: none;">Restart Camera</button>
+            <button type="button" class="btn btn-outline-muted btn-sm vh-scanner-mobile-full" id="org-stop-camera-btn" style="display: none;">Pause Camera</button>
+          </div>
+
+          <div id="org-qr-result" class="banner-success" style="display: none; margin-top: 0.25rem; margin-bottom: 0.65rem;" role="status" aria-live="polite"></div>
+
+          <div class="vh-scan-feed" id="org-qr-recent-wrap" style="display: none;">
+            <strong style="font-size: 0.82rem; color: var(--text-dark);">Recent Scans</strong>
+            <div id="org-qr-recent-list"></div>
+          </div>
+
+          <details id="qr-manual-details" class="vh-optional-section" style="margin-top: 0.75rem; margin-bottom: 0; padding-top: 0.65rem;">
+            <summary>Can't scan? Search name or enter code manually</summary>
+            <div class="vh-optional-body" style="margin-top: 0.65rem;">
+              <div class="form-group" style="margin-bottom: 0.65rem;">
+                <label for="org-qr-name-search">Find Confirmed Volunteer by Name</label>
+                <input type="text" id="org-qr-name-search" placeholder="Type volunteer name (e.g., Juan Dela Cruz)...">
+                <div id="org-qr-name-results" class="vh-name-results" style="display: none;"></div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0.65rem;">
+                <label for="org-qr-code-input">Or Enter Pass Code / QR Token</label>
+                <input type="text" id="org-qr-code-input" placeholder="VOL-2026-0001 or VOL:...">
+              </div>
+              <div class="form-group" style="margin-bottom: 0.65rem;">
+                <label for="org-qr-hours">Hours Override (for check-out)</label>
+                <input type="number" id="org-qr-hours" min="1" max="24" placeholder="Uses event hours credit">
+              </div>
+              <button type="button" class="btn btn-blue btn-sm vh-scanner-mobile-full" id="org-qr-scan-btn">Record Attendance</button>
+            </div>
+          </details>
+        </div>
+
+        <div id="qr-poster-column" class="vh-poster-sheet">
+          <div class="vh-poster-band">Official Event Check-In Poster</div>
+          <div class="vh-poster-body">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.45rem;">
+              <span class="vh-avatar-circle" id="qr-poster-org-avatar" style="width: 30px; height: 30px; font-size: 0.78rem;">O</span>
+              <strong id="qr-poster-org-name" style="font-size: 0.92rem; color: var(--text-dark);">Organization</strong>
+            </div>
+            <div id="qr-poster-event-title" style="font-size: 1.12rem; font-weight: 700; color: var(--primary-blue); line-height: 1.3;">Select an Event</div>
+            <div id="qr-poster-event-date" class="tabular-nums" style="font-size: 0.83rem; color: var(--text-dark); font-weight: 500; margin-top: 0.25rem;"></div>
+            <div id="qr-poster-event-location" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem;"></div>
+            <div id="event-qr-poster-box" style="background: #fff; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--light-gray); display: inline-block; min-height: 180px;"></div>
+            <div class="vh-poster-callout">Scan to check in</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0.2rem 0 0;">
+              Confirmed volunteers: scan with your Volunteer Hub app on arrival &amp; departure.
+            </p>
+          </div>
+          <div id="download-event-qr-actions" class="vh-poster-actions" style="display: none;">
+            <div style="display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap;">
+              <button type="button" id="print-event-qr-poster-btn" class="btn btn-blue btn-sm">Print Poster</button>
+              <div class="vh-more-wrap">
+                <button type="button" id="qr-poster-more-btn" class="btn btn-outline-muted btn-sm" aria-expanded="false" aria-haspopup="true">More ▾</button>
+                <div class="vh-more-menu" id="qr-poster-more-menu" role="menu">
+                  <button type="button" id="download-event-qr-png-btn" role="menuitem">Download PNG</button>
+                  <button type="button" id="download-event-qr-svg-btn" role="menuitem">Download SVG</button>
+                  <button type="button" id="regenerate-event-qr-btn" class="is-danger" role="menuitem">Regenerate QR...</button>
+                </div>
+              </div>
+            </div>
+            <div id="qr-regen-confirm-box" class="vh-confirm-inline" style="display: none;">
+              <div style="font-weight: 600; margin-bottom: 0.45rem;">Regenerating this QR code will invalidate any previously printed posters for this event.</div>
+              <div style="display: flex; gap: 0.4rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-outline-muted btn-sm" id="qr-regen-cancel-btn">Cancel</button>
+                <button type="button" class="btn btn-danger btn-sm" id="qr-regen-confirm-btn">Yes, Regenerate QR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline-muted" id="close-qr-attendance-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watermarked Scoped Evidence Review Modal -->
+  <div class="modal-overlay" id="evidence-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="evidence-modal-title">
+    <div class="modal modal-wide">
+      <h3 id="evidence-modal-title">Review Volunteer Identity Evidence</h3>
+      <div class="banner-info" style="font-size: 0.84rem; margin: 0.5rem 0 0.75rem; padding: 0.65rem 0.9rem;">
+        <strong>Data Privacy Act Reminder:</strong> This ID document is encrypted and logged for verification only. Do not download, screenshot, or share outside this review.
+      </div>
+      <div id="evidence-applicant-meta" class="meta-line" style="margin-top: 0.25rem;"></div>
+      <div class="evidence-stage" id="evidence-stage"></div>
+
+      <div class="grid-2" style="margin-top: 0.75rem;">
+        <div class="form-group">
+          <label for="decline-preset">Rejection Reason (if declining ID)</label>
+          <select id="decline-preset" class="vh-styled-select">
+            <option value="blurry_image">Blurry image</option>
+            <option value="name_mismatch">Name mismatch</option>
+            <option value="expired_id">Expired ID</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="review-note">Reviewer Note</label>
+          <input type="text" id="review-note" placeholder="Note for volunteer (optional)">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline-muted" id="close-evidence-btn">Close</button>
+        <button type="button" class="btn btn-danger" id="decline-id-btn">Decline ID</button>
+        <button type="button" class="btn btn-blue" id="verify-confirm-btn">Approve ID &amp; Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applicant Detail Slide-Over Drawer -->
+  <div class="vh-drawer-overlay" id="applicant-drawer-overlay" aria-hidden="true">
+    <aside class="vh-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-vol-name">
+      <div class="vh-drawer-head">
+        <strong>Volunteer Profile &amp; History</strong>
+        <button type="button" class="btn btn-outline-muted btn-sm" id="close-applicant-drawer-btn">Close</button>
+      </div>
+      <div class="vh-drawer-body" id="applicant-drawer-body">
+        <h2 id="drawer-vol-name" style="margin: 0;">Volunteer</h2>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Attendance Note Modal -->
+  <div class="modal-overlay" id="att-note-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="att-note-title">
+    <div class="modal">
+      <h3 id="att-note-title">Attendance Note</h3>
+      <p id="att-note-subtitle" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;"></p>
+      <form id="att-note-form">
+        <input type="hidden" id="att-note-app-id">
+        <div class="form-group">
+          <label for="att-note-input">Shift Note</label>
+          <textarea id="att-note-input" maxlength="300" rows="3" placeholder="e.g., Arrived 15 mins late, assisted with logistics cleanup..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-muted" id="close-att-note-btn">Cancel</button>
+          <button type="submit" class="btn btn-blue">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Organization Permit Upload Modal -->
+  <div class="modal-overlay" id="permit-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="permit-modal-title">
+    <div class="modal">
+      <h3 id="permit-modal-title">Organization Accreditation Permit</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.4rem 0 1rem;">
+        Upload your SEC, DTI, or Barangay permit. Verified organizations publish events without moderator hold.
+      </p>
+      <div id="permit-current-info" class="banner-info" style="display: none;"></div>
+      <form id="permit-form">
+        <div class="form-group">
+          <label for="permit-label">Permit Type / Name</label>
+          <input type="text" id="permit-label" placeholder="SEC Registration / Barangay Accreditation">
+        </div>
+        <div class="form-group">
+          <label for="permit-file">Permit Document (JPG, PNG, WEBP, PDF)</label>
+          <input type="file" id="permit-file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-muted" id="close-permit-modal">Cancel</button>
+          <button type="submit" class="btn btn-blue">Upload Permit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Volunteer Modal -->
+  <div class="modal-overlay" id="org-report-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="org-report-title">
+    <div class="modal">
+      <h3 id="org-report-title">Report Volunteer</h3>
+      <p id="org-report-target-label" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;"></p>
+      <form id="org-report-form">
+        <input type="hidden" id="org-report-target-id">
+        <div class="form-group">
+          <label for="org-report-category">Category</label>
+          <select id="org-report-category" class="vh-styled-select" required>
+            <option value="Fake Identity">Fake Identity</option>
+            <option value="Suspicious Behavior">Suspicious Behavior</option>
+            <option value="Safety Concern">Safety Concern</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="org-report-desc">Details (min 10 characters)</label>
+          <textarea id="org-report-desc" required placeholder="Describe why you are reporting this volunteer..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline-muted" id="close-org-report-btn">Cancel</button>
+          <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Print Attendance Sheet Modal (with Event Selector + Signature Column) -->
+  <div class="modal-overlay" id="print-sheet-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="print-sheet-title">
+    <div class="modal">
+      <h3 id="print-sheet-title">Print Attendance Sign-Off Sheet</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.35rem 0 1rem;">
+        Choose an event to generate a printable roster with a manual signature column for on-site sign-off.
+      </p>
+      <div class="form-group">
+        <label for="print-sheet-event-select">Select Event</label>
+        <select id="print-sheet-event-select" class="vh-styled-select"></select>
+      </div>
+      <div id="print-sheet-summary" class="banner-info" style="font-size: 0.86rem; margin-bottom: 1rem;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline-muted" id="close-print-sheet-btn">Cancel</button>
+        <button type="button" class="btn btn-blue" id="confirm-print-sheet-btn">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Printable Attendance Sign-Off Sheet Mount -->
+  <section id="printable-attendance-sheet" aria-hidden="true"></section>
+
+  <script src="/vendor/jsQR.js"></script>
+  <script type="module" src="/client/org.js"></script>
 </body>
 </html>

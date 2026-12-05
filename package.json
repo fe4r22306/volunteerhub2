@@ -6,10 +6,18 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check script.js",
-    "lint": "node --check server.js && node --check script.js"
+    "build": "node --check server.js && node --check src/db.js && node --check src/security.js && node --check src/xamppPackager.js && node --check src/schema/schema.js && node --check script.js && node --check client/api.js && node --check client/ui.js && node --check client/volunteer.js && node --check client/org.js && node --check client/admin.js && node scripts/test-schema-sync.js",
+    "lint": "node --check server.js && node --check src/db.js && node --check src/security.js && node --check src/xamppPackager.js && node --check src/schema/schema.js && node --check script.js && node --check client/api.js && node --check client/ui.js && node --check client/volunteer.js && node --check client/org.js && node --check client/admin.js",
+    "test:schema": "node scripts/test-schema-sync.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "bcryptjs": "^3.0.3",
+    "express": "^4.21.2",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.2",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.5",
+    "sql.js": "^1.17.0"
   }
 }

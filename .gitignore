@@ -1,0 +1,6 @@
+node_modules/
+data/
+vault/
+.env
+.DS_Store
+config.php

@@ -1,4 +1,3 @@
-<!-- login.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,41 +10,58 @@
 
   <nav class="navbar">
     <a href="index.html" class="logo">Volunteer Hub</a>
+    <div class="nav-links">
+      <a href="register.html">Create Account</a>
+      <a href="admin_dashboard.html">Staff Portal</a>
+    </div>
   </nav>
 
   <main class="container">
-    <div class="card form-container" style="max-width: 450px;">
-      <h2 style="text-align: center; margin-bottom: 1.5rem;">Welcome Back</h2>
+    <div class="card form-container" style="max-width: 460px;">
+      <h2 style="text-align: center; margin-bottom: 0.5rem;">Welcome Back</h2>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.92rem;">Sign in with your registered Volunteer or Organization account.</p>
 
-      <form id="login-form" action="login.php" method="POST" class="validate-form" novalidate>
+      <div id="login-alert" class="banner-error" style="display: none;" role="alert"></div>
+
+      <form id="login-form" class="validate-form" novalidate>
         <div class="form-group">
           <label for="login-email">Email Address</label>
-          <input type="email" id="login-email" name="email" placeholder="e.g., user@gmail.com or org@gmail.com" required>
+          <input type="email" id="login-email" name="email" placeholder="you@example.com" required autocomplete="email">
           <span class="error-msg"></span>
         </div>
 
         <div class="form-group">
           <label for="login-password">Password</label>
           <div class="password-wrapper">
-            <input type="password" id="login-password" name="password" required>
-            <button type="button" class="toggle-pwd">Show</button>
+            <input type="password" id="login-password" name="password" required autocomplete="current-password">
+            <button type="button" class="toggle-pwd" aria-label="Show password">Show</button>
           </div>
           <span class="error-msg"></span>
-          <div style="text-align: right; margin-top: 0.5rem;">
-            <a href="#" style="font-size: 0.85rem;">Forgot your password?</a>
-          </div>
         </div>
 
-        <button type="submit" class="btn btn-blue" style="width: 100%; margin-top: 1rem;">LOG-IN</button>
+        <button type="submit" id="login-submit-btn" class="btn btn-blue" style="width: 100%; margin-top: 0.5rem;">Log In</button>
       </form>
 
-      <div style="text-align: center; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
-        <p>No Account? <a href="register.html">Sign-Up</a></p>
-        <p><a href="dashboard.html" class="btn btn-outline" style="width: 100%;">Continue as Guest</a></p>
+      <div id="suspended-box" class="banner-warn" style="display: none; margin-top: 1.25rem;">
+        <h3 style="color: #78350f; font-size: 1rem;">Account Suspended</h3>
+        <p id="suspended-reason-text" style="font-size: 0.9rem; margin: 0.4rem 0 0.8rem;"></p>
+        <form id="login-appeal-form">
+          <div class="form-group">
+            <label for="login-appeal-msg">Submit an Appeal</label>
+            <textarea id="login-appeal-msg" placeholder="Explain why your suspension should be reviewed..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-blue btn-sm">Submit Appeal</button>
+        </form>
+        <p id="appeal-status-note" style="font-size: 0.86rem; margin-top: 0.5rem; display: none;"></p>
+      </div>
+
+      <div style="text-align: center; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
+        <p style="font-size: 0.92rem;">No account yet? <a href="register.html">Sign Up</a></p>
+        <a href="dashboard.html" class="btn btn-outline" style="width: 100%;">Continue as Guest</a>
       </div>
     </div>
   </main>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

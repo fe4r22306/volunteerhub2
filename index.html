@@ -1,103 +1,133 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volunteer Hub - Home</title>
+  <meta name="description" content="Connect with local organizations, verify your volunteer identity, and volunteer for causes you care about.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navbar -->
   <nav class="navbar">
-    <div class="logo">Volunteer Hub</div>
+    <a href="index.html" class="logo">Volunteer Hub</a>
     <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">☰</button>
     <div class="nav-links" id="nav-links">
       <a href="index.html">Home</a>
-      <a href="#">About Us</a>
-      <a href="#">Contact Us</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#programs">Programs</a>
+      <a href="admin_dashboard.html">Staff Portal</a>
       <a href="login.html">Log-In</a>
-      <a href="register.html" class="btn btn-blue">Sign-Up</a>
+      <a href="register.html" class="btn btn-blue btn-sm">Sign-Up</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <section class="container" style="text-align: center;">
     <h1>Make a Difference Today</h1>
-    <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">Connect with local organizations and volunteer for causes you care about.</p>
-    <div style="display: flex; gap: 1rem; justify-content: center;">
+    <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem;">Connect with verified local organizations and volunteer safely for causes you care about.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
       <a href="register.html" class="btn btn-blue">Sign Up</a>
       <a href="dashboard.html" class="btn btn-outline">Continue as Guest</a>
     </div>
   </section>
 
-  <!-- Two Choice Cards -->
   <section class="container grid-2">
     <div class="card" style="text-align: center;">
       <h2>I'm a Volunteer</h2>
-      <p>Find events, track your hours, and give back to your community.</p>
-      <br>
-      <a href="register.html" class="btn btn-green">Join as Volunteer</a>
+      <p>Verify your ID once, join local events, track your service hours, and help keep the community safe.</p>
+      <div style="margin-top: 1.25rem;">
+        <a href="register.html" class="btn btn-green">Join as Volunteer</a>
+      </div>
     </div>
     <div class="card" style="text-align: center;">
       <h2>I'm an Organization</h2>
-      <p>Post events, manage volunteers, and grow your impact.</p>
-      <br>
-      <a href="register.html" class="btn btn-blue">Register Organization</a>
+      <p>Post events, review verified volunteer applicants, optionally submit your accreditation permit, and export XAMPP files.</p>
+      <div style="margin-top: 1.25rem;">
+        <a href="register.html?type=organization" class="btn btn-blue">Register Organization</a>
+      </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="container" style="background-color: var(--light-gray); border-radius: 8px;">
-    <h2 style="text-align: center; margin-bottom: 2rem;">How it works</h2>
+  <section id="how-it-works" class="container" style="background-color: var(--surface-subtle); border-radius: 8px; border: 1px solid var(--light-gray);">
+    <h2 style="text-align: center; margin-bottom: 2rem;">How It Works</h2>
     <div class="grid-4">
       <div style="text-align: center;">
         <h3>1. Sign up</h3>
-        <p>Create your free account.</p>
+        <p>Create your persistent Volunteer or Organization account.</p>
       </div>
       <div style="text-align: center;">
-        <h3>2. Find an event</h3>
-        <p>Browse local opportunities.</p>
+        <h3>2. Verify once</h3>
+        <p>Upload a Government or School ID with privacy consent.</p>
       </div>
       <div style="text-align: center;">
-        <h3>3. Apply</h3>
-        <p>Register with one click.</p>
+        <h3>3. Apply &amp; Review</h3>
+        <p>Organizations inspect evidence and confirm verified volunteers.</p>
       </div>
       <div style="text-align: center;">
-        <h3>4. Track hours</h3>
-        <p>Build your volunteer resume.</p>
+        <h3>4. Track &amp; Protect</h3>
+        <p>Log hours, generate attendance QR passes, and report issues.</p>
       </div>
     </div>
   </section>
 
-  <!-- Volunteer Showcase Section -->
-  <section class="container">
+  <section id="programs" class="container">
     <h2 style="text-align: center; margin-bottom: 2rem;">Making a Difference Together</h2>
+    <div class="programs-carousel" id="programs-carousel" tabindex="0" aria-roledescription="carousel" aria-label="Community volunteer programs">
+      <button type="button" class="programs-nav-btn" id="programs-prev-btn" aria-label="Previous programs">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="programs-viewport" id="programs-viewport">
+        <div class="programs-track" id="programs-track">
+          <div class="card">
+            <img src="treeplanting.jpeg" alt="Environmental Programs" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Environmental Programs</h3>
+            <p>Join tree planting drives and environmental projects that help create a greener and healthier community.</p>
+          </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <img src="treeplanting.jpeg" alt="Environmental Programs" style="width: 100%; height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem;">
-        <h3>Environmental Programs</h3>
-        <p>Join tree planting drives and environmental projects that help create a greener and healthier community.</p>
-      </div>
+          <div class="card">
+            <img src="holdinghands.jpeg" alt="Community Volunteers" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Community Volunteers</h3>
+            <p>Meet passionate volunteers and work together to make a positive impact in local communities.</p>
+          </div>
 
-      <div class="card">
-        <img src="holdinghands.jpeg" alt="Community Volunteers" style="width: 100%; height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem;">
-        <h3>Community Volunteers</h3>
-        <p>Meet passionate volunteers and work together to make a positive impact in local communities.</p>
+          <div class="card">
+            <img src="cleanup.jpeg" alt="Coastal &amp; Community Cleanups" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Coastal &amp; Community Cleanups</h3>
+            <p>Team up with fellow volunteers to clear coastlines, parks, and public spaces for cleaner neighborhoods.</p>
+          </div>
+
+          <div class="card">
+            <img src="dontaion.jpg" alt="Donation &amp; Relief Drives" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Donation &amp; Relief Drives</h3>
+            <p>Organize and distribute essential supply packs, clothing, and relief goods to families in need.</p>
+          </div>
+
+          <div class="card">
+            <img src="education.jpeg" alt="Youth &amp; Education Support" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Youth &amp; Education Support</h3>
+            <p>Support outreach learning sessions, mentorship, and safe community programs for children and youth.</p>
+          </div>
+
+          <div class="card">
+            <img src="food.jpg" alt="Community Food Distribution" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Community Food Distribution</h3>
+            <p>Help prepare and share nutritious meals and fresh produce during local food pantry initiatives.</p>
+          </div>
+
+          <div class="card">
+            <img src="health.jpg" alt="Healthcare &amp; Medical Missions" class="showcase-img" referrerpolicy="no-referrer">
+            <h3>Healthcare &amp; Medical Missions</h3>
+            <p>Assist local clinics and medical volunteers delivering checkups, care, and wellness support.</p>
+          </div>
+        </div>
       </div>
+      <button type="button" class="programs-nav-btn" id="programs-next-btn" aria-label="Next programs">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
+    <div class="programs-indicators" id="programs-indicators" aria-label="Slide pagination"></div>
   </section>
 
-  <!-- Footer -->
-  <footer style="background: #222; color: #fff; text-align: center; padding: 2rem;">
-    <p>&copy; 2026 Volunteer Hub. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
-
-
-
+  <script type="module" src="script.js"></script>
 </body>
 </html>

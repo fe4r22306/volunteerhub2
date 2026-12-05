@@ -1,149 +1,301 @@
-<!-- register.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Volunteer Hub - Sign-Up</title>
+  <title>Volunteer Hub - Sign Up</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <nav class="navbar">
     <a href="index.html" class="logo">Volunteer Hub</a>
-    <a href="login.html">Already have an account? Log-In</a>
+    <a href="login.html">Already have an account? Log In</a>
   </nav>
 
   <main class="container">
-    <div class="card form-container">
-      <h2 style="text-align: center;">Create an Account</h2>
-      <p style="margin-bottom: 1.5rem; color: var(--text-muted); text-align: center;">Join our community and start making an impact.</p>
+    <div class="card form-container" style="max-width: 600px;">
+      <div id="register-form-shell">
+        <h2 style="text-align: center;">Create an Account</h2>
+        <p style="margin-bottom: 1.35rem; color: var(--text-muted); text-align: center; font-size: 0.94rem;">Sign up as a Volunteer or Organization to get started.</p>
 
-      <!-- Account Type Toggle -->
-      <div class="toggle-container" id="register-toggle">
-        <button class="toggle-btn active" data-target="volunteer-form" type="button">Volunteer</button>
-        <button class="toggle-btn" data-target="organization-form" type="button">Organization</button>
+        <div id="register-alert" class="banner-error" style="display: none;" role="alert"></div>
+
+        <div class="toggle-container" id="register-toggle">
+          <button class="toggle-btn active" data-target="volunteer-form" type="button">Volunteer</button>
+          <button class="toggle-btn" data-target="organization-form" type="button">Organization</button>
+        </div>
+
+        <!-- VOLUNTEER FORM -->
+        <form id="volunteer-form" class="validate-form" novalidate>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="first_name">First Name *</label>
+              <input type="text" id="first_name" name="first_name" autocomplete="given-name" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="last_name">Last Name *</label>
+              <input type="text" id="last_name" name="last_name" autocomplete="family-name" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="mi">Middle Initial</label>
+              <input type="text" id="mi" name="mi" autocomplete="additional-name" maxlength="20" placeholder="e.g., A">
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="suffix">Suffix</label>
+              <input type="text" id="suffix" name="suffix" autocomplete="honorific-suffix" maxlength="20" placeholder="e.g., Jr., III">
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="v_birthday">Birthday *</label>
+              <input type="date" id="v_birthday" name="birthday" autocomplete="bday" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="v_gender">Gender *</label>
+              <select id="v_gender" name="gender" autocomplete="sex" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="v_email">Email Address *</label>
+              <input type="email" id="v_email" name="email" autocomplete="email" placeholder="you@example.com" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="v_phone">Phone Number *</label>
+              <input type="tel" id="v_phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="0917 123 4567" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="v_password">Password *</label>
+              <div class="password-wrapper">
+                <input type="password" id="v_password" name="password" autocomplete="new-password" placeholder="8+ chars &amp; 1 number" required>
+                <button type="button" class="toggle-pwd" aria-label="Show password">Show</button>
+              </div>
+              <div class="pwd-feedback" id="v-pwd-feedback" aria-live="polite">
+                <div class="pwd-strength-row">
+                  <div class="pwd-strength-bars" aria-hidden="true">
+                    <span class="pwd-bar"></span>
+                    <span class="pwd-bar"></span>
+                    <span class="pwd-bar"></span>
+                    <span class="pwd-bar"></span>
+                  </div>
+                  <span class="pwd-strength-label" id="v-pwd-strength-label">Strength</span>
+                </div>
+                <ul class="pwd-rules">
+                  <li class="pwd-rule" id="v-rule-len">8+ characters</li>
+                  <li class="pwd-rule" id="v-rule-num">At least 1 number</li>
+                </ul>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="v_confirm">Confirm Password *</label>
+              <div class="password-wrapper">
+                <input type="password" id="v_confirm" name="confirm_password" autocomplete="new-password" required>
+                <button type="button" class="toggle-pwd" aria-label="Show confirm password">Show</button>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <details class="vh-optional-section" id="v-id-details">
+            <summary>Identity Verification</summary>
+            <div class="vh-optional-body">
+              <p class="vh-id-note">You can verify your ID later from your dashboard.</p>
+
+              <div class="form-group">
+                <label for="v_doc_type">ID Type</label>
+                <select id="v_doc_type" name="doc_type">
+                  <option value="PhilSys (National ID)" data-doc-type="government_id">PhilSys (National ID)</option>
+                  <option value="Passport" data-doc-type="government_id">Passport</option>
+                  <option value="Driver's License" data-doc-type="government_id">Driver's License</option>
+                  <option value="UMID" data-doc-type="government_id">UMID</option>
+                  <option value="School / University ID" data-doc-type="school_id">School / University ID</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="v_id_ref">Last 4 digits of ID number</label>
+                <input type="text" id="v_id_ref" name="id_reference" maxlength="20" placeholder="e.g., 4821">
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0.85rem;">
+                <label for="v_document">Upload Government or School ID</label>
+                <div class="vh-dropzone" id="v-dropzone" tabindex="0" role="button" aria-label="Upload ID document (JPG, PNG, PDF)">
+                  <input type="file" id="v_document" class="vh-dropzone-input" name="document" accept="image/jpeg,image/png,image/webp,application/pdf" capture="environment">
+                  <div class="vh-dropzone-prompt">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <div class="vh-dropzone-title">Drag &amp; drop your ID here, or click to browse</div>
+                    <div class="vh-dropzone-sub">Accepted formats: JPG, PNG, PDF (Max 5 MB)</div>
+                  </div>
+                  <div class="vh-dropzone-file">
+                    <div>
+                      <strong id="v-file-name" style="font-size: 0.92rem; color: var(--text-dark);"></strong>
+                      <div id="v-file-size" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+                    </div>
+                    <button type="button" class="btn btn-outline-muted btn-sm" id="v-file-remove">Remove</button>
+                  </div>
+                </div>
+                <div class="progress-track" id="v-upload-progress"><div class="progress-fill"></div></div>
+              </div>
+
+              <div class="consent-box">
+                <strong>Privacy &amp; Data Protection:</strong> Your ID is encrypted in our protected vault, location metadata is stripped automatically, and verified ID files are deleted after 30 days.
+                <label class="consent-check">
+                  <input type="checkbox" id="v_consent" name="consent">
+                  <span>I consent to Volunteer Hub securely processing my ID under the Data Privacy Act, <a href="#privacy-policy" data-legal-doc="privacy">Privacy Policy</a>, and <a href="#terms-of-service" data-legal-doc="terms">Terms of Service</a>.</span>
+                </label>
+                <div class="vh-consent-hint" id="v-consent-hint">Please tick the ID consent box above to continue with your uploaded ID.</div>
+              </div>
+            </div>
+          </details>
+
+          <button type="submit" id="v-submit-btn" class="btn btn-blue" style="width: 100%;">Register as Volunteer</button>
+          <p class="auth-switch-link">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
+
+        <!-- ORGANIZATION FORM -->
+        <form id="organization-form" class="validate-form" novalidate style="display: none;">
+          <div class="form-group">
+            <label for="org_name">Organization Name *</label>
+            <input type="text" id="org_name" name="org_name" autocomplete="organization" required>
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="contact_person">Contact Person *</label>
+              <input type="text" id="contact_person" name="contact_person" autocomplete="name" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="o_phone">Phone Number *</label>
+              <input type="tel" id="o_phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="0917 123 4567" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="o_email">Organization Email *</label>
+              <input type="email" id="o_email" name="email" autocomplete="email" placeholder="org@example.com" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="org_address">Address / City *</label>
+              <input type="text" id="org_address" name="org_address" autocomplete="street-address" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="o_password">Password *</label>
+              <div class="password-wrapper">
+                <input type="password" id="o_password" name="password" autocomplete="new-password" placeholder="8+ chars &amp; 1 number" required>
+                <button type="button" class="toggle-pwd" aria-label="Show password">Show</button>
+              </div>
+              <div class="pwd-feedback" id="o-pwd-feedback" aria-live="polite">
+                <div class="pwd-strength-row">
+                  <div class="pwd-strength-bars" aria-hidden="true">
+                    <span class="pwd-bar"></span>
+                    <span class="pwd-bar"></span>
+                    <span class="pwd-bar"></span>
+                    <span class="pwd-bar"></span>
+                  </div>
+                  <span class="pwd-strength-label" id="o-pwd-strength-label">Strength</span>
+                </div>
+                <ul class="pwd-rules">
+                  <li class="pwd-rule" id="o-rule-len">8+ characters</li>
+                  <li class="pwd-rule" id="o-rule-num">At least 1 number</li>
+                </ul>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+            <div class="form-group">
+              <label for="o_confirm">Confirm Password *</label>
+              <div class="password-wrapper">
+                <input type="password" id="o_confirm" name="confirm_password" autocomplete="new-password" required>
+                <button type="button" class="toggle-pwd" aria-label="Show confirm password">Show</button>
+              </div>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+
+          <details class="vh-optional-section" id="o-permit-details">
+            <summary>Accreditation Permit</summary>
+            <div class="vh-optional-body">
+              <p class="vh-id-note">You can upload an SEC, DTI, or Barangay permit now or later from your dashboard.</p>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="o_document">Permit / Registration Document</label>
+                <div class="vh-dropzone" id="o-dropzone" tabindex="0" role="button" aria-label="Upload permit document (JPG, PNG, PDF)">
+                  <input type="file" id="o_document" class="vh-dropzone-input" name="document" accept="image/jpeg,image/png,image/webp,application/pdf">
+                  <div class="vh-dropzone-prompt">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <div class="vh-dropzone-title">Drag &amp; drop your permit here, or click to browse</div>
+                    <div class="vh-dropzone-sub">Accepted formats: JPG, PNG, PDF (Max 5 MB)</div>
+                  </div>
+                  <div class="vh-dropzone-file">
+                    <div>
+                      <strong id="o-file-name" style="font-size: 0.92rem; color: var(--text-dark);"></strong>
+                      <div id="o-file-size" style="font-size: 0.82rem; color: var(--text-muted);"></div>
+                    </div>
+                    <button type="button" class="btn btn-outline-muted btn-sm" id="o-file-remove">Remove</button>
+                  </div>
+                </div>
+                <div class="progress-track" id="o-upload-progress"><div class="progress-fill"></div></div>
+              </div>
+            </div>
+          </details>
+
+          <button type="submit" id="o-submit-btn" class="btn btn-blue" style="width: 100%;">Register Organization</button>
+          <p class="auth-switch-link">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
       </div>
 
-      <!-- VOLUNTEER FORM -->
-      <form id="volunteer-form" action="register_volunteer.php" method="POST" class="validate-form" novalidate>
-        
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="last_name">Last Name *</label>
-            <input type="text" id="last_name" name="last_name" required>
-            <span class="error-msg"></span>
-          </div>
-          <div class="form-group">
-            <label for="first_name">First Name *</label>
-            <input type="text" id="first_name" name="first_name" required>
-            <span class="error-msg"></span>
-          </div>
+      <!-- Account Creation Confirmation State -->
+      <div id="register-success-card" class="auth-success-card" role="status" aria-live="polite">
+        <div class="auth-success-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="mi">M.I.</label>
-            <input type="text" id="mi" name="mi">
-          </div>
-          <div class="form-group">
-            <label for="suffix">Suffix (e.g., Jr.)</label>
-            <input type="text" id="suffix" name="suffix">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="v_email">Email Address *</label>
-          <input type="email" id="v_email" name="email" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="v_phone">Phone Number *</label>
-          <input type="tel" id="v_phone" name="phone" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="v_password">Password *</label>
-            <div class="password-wrapper">
-              <input type="password" id="v_password" name="password" required>
-              <button type="button" class="toggle-pwd">Show</button>
-            </div>
-            <span class="error-msg"></span>
-          </div>
-          <div class="form-group">
-            <label for="v_confirm">Confirm Password *</label>
-            <div class="password-wrapper">
-              <input type="password" id="v_confirm" name="confirm_password" required>
-              <button type="button" class="toggle-pwd">Show</button>
-            </div>
-            <span class="error-msg"></span>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-green" style="width: 100%; margin-top: 1rem;">Register as Volunteer</button>
-      </form>
-
-      <!-- ORGANIZATION FORM (Hidden by default) -->
-      <form id="organization-form" action="register_organization.php" method="POST" class="validate-form" novalidate style="display: none;">
-        
-        <div class="form-group">
-          <label for="org_name">Organization Name *</label>
-          <input type="text" id="org_name" name="org_name" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="contact_person">Contact Person *</label>
-          <input type="text" id="contact_person" name="contact_person" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="org_address">Headquarters / Address *</label>
-          <input type="text" id="org_address" name="org_address" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="o_email">Organization Email *</label>
-          <input type="email" id="o_email" name="email" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="form-group">
-          <label for="o_phone">Contact Number *</label>
-          <input type="tel" id="o_phone" name="phone" required>
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label for="o_password">Password *</label>
-            <div class="password-wrapper">
-              <input type="password" id="o_password" name="password" required>
-              <button type="button" class="toggle-pwd">Show</button>
-            </div>
-            <span class="error-msg"></span>
-          </div>
-          <div class="form-group">
-            <label for="o_confirm">Confirm Password *</label>
-            <div class="password-wrapper">
-              <input type="password" id="o_confirm" name="confirm_password" required>
-              <button type="button" class="toggle-pwd">Show</button>
-            </div>
-            <span class="error-msg"></span>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-blue" style="width: 100%; margin-top: 1rem;">Register Organization</button>
-      </form>
-
+        <h2 style="margin-bottom: 0.5rem;">Account Created!</h2>
+        <p id="register-success-msg" style="color: var(--text-dark); font-size: 0.98rem; margin-bottom: 1.1rem;">Welcome to Volunteer Hub. Redirecting you to your dashboard...</p>
+      </div>
     </div>
   </main>
 
-  <script src="script.js"></script>
+  <!-- Privacy Policy & Terms Modal -->
+  <div class="modal-overlay" id="legal-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="modal">
+      <h3 id="legal-modal-title">Privacy Policy</h3>
+      <div id="legal-modal-body" style="font-size: 0.94rem; line-height: 1.6; color: var(--text-dark); margin: 0.85rem 0 1.25rem;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-blue" id="close-legal-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
